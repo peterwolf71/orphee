@@ -1,0 +1,15 @@
+# Environnements et fichiers générés
+venv/
+build/
+dist/
+__pycache__/
+*.pyc
+.idea/
+
+# Binaires (exécutables, installeurs, pilotes, firmware d'origine)
+*.exe
+ress/CP210x_Windows_Drivers/
+ress/firmware-prod.bin
+
+# Réglages locaux du réveil (contiennent le mot de passe Wi-Fi)
+settings.json
