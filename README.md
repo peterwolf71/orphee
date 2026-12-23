@@ -55,6 +55,8 @@ Les seuils des conseils météo (20 °C et 28 °C) sont dans `firmware/weather.p
 
 **Attention :** ce dépôt ne contient pas les fichiers binaires (`firmware-prod.bin`, pilote CP210x, installeur Python). Le programmateur ne fonctionne donc pas à partir d'un simple clone.
 
+Ces fichiers se trouvent dans `Orphee_programmateur.zip`, joint à la release [Programmateur d'origine](https://github.com/peterwolf71/orphee/releases/tag/programmateur-origine). Télécharger l'archive, puis copier son dossier `ress/` à la racine du dépôt, en conservant les fichiers déjà présents.
+
 `esptool.py` est une copie d'[esptool](https://github.com/espressif/esptool), sous licence GPL v2 ou ultérieure.
 
 ## Contact
