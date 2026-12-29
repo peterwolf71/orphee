@@ -22,3 +22,12 @@ class Led:
 
     def off(self):
         self.set((0, 0, 0), 0)
+
+    def shutdown(self):
+        """Extinction définitive : broches fixes, sans PWM. Renvoie leurs niveaux relus."""
+        level = 1 if self.inverted else 0
+        pins = []
+        for pwm, p in zip(self.pwm, (config.LED_R, config.LED_G, config.LED_B)):
+            pwm.deinit()
+            pins.append(Pin(p, Pin.OUT, value=level))
+        return [p.value() for p in pins]

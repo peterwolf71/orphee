@@ -7,6 +7,7 @@ import icons
 import weather
 
 on_save = None  # rappel appelé après enregistrement
+on_off = None  # rappel appelé pour éteindre (ne revient pas)
 
 DAYS = ("Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim")
 
@@ -112,6 +113,10 @@ small{color:#666}</style></head><body>
 <label>Ville %s <small>(les coordonnées sont cherchées via Internet à l'enregistrement ; sans Internet, saisis-les ci-dessous)</small></label>
 <label>Latitude %s</label><label>Longitude %s</label></fieldset>
 <button>Enregistrer</button></form>
+<form method="post" action="/off" onsubmit="return confirm('Éteindre l\\'Orphée ? Les réglages non enregistrés seront perdus.')">
+<fieldset><legend>Éteindre</legend>
+<p><small>Efface l'écran et coupe la veilleuse, avant de débrancher. Pour rallumer : débrancher puis rebrancher.</small></p>
+<button>Éteindre</button></fieldset></form>
 <script>
 document.getElementById('ep').value=Math.floor(Date.now()/1000);
 </script></body></html>""" % (
@@ -138,6 +143,15 @@ document.getElementById('ep').value=Math.floor(Date.now()/1000);
         inp("city"),
         inp("lat", "number", 'step="0.001"'), inp("lon", "number", 'step="0.001"'),
     )
+
+
+OFF_PAGE = """<!doctype html><html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orphée</title></head>
+<body style="font-family:sans-serif;max-width:520px;margin:auto;padding:12px;background:#faf7f2;color:#222">
+<h1>L'Orphée s'éteint</h1>
+<p>Attends que l'écran soit tout blanc et ne clignote plus, puis débranche.</p>
+<p>Pour rallumer : rebranche l'Orphée.</p></body></html>"""
 
 
 def _apply(form):
@@ -212,16 +226,18 @@ async def _handle(reader, writer):
             if not chunk:
                 break
             body += chunk
-        reboot = False
+        reboot = off = False
         if method == "POST" and path.startswith("/save"):
             reboot, note = _apply(_parse_form(body.decode()))
             msg = ("Enregistré. L'Orphée redémarre pour se connecter au Wi-Fi…"
                    if reboot else "Enregistré !" + note)
             if on_save:
                 on_save()
+        elif method == "POST" and path == "/off":
+            off = True
         else:
             msg = ""
-        html = _page(msg).encode()
+        html = (OFF_PAGE if off else _page(msg)).encode()
         await writer.awrite(b"HTTP/1.0 200 OK\r\nContent-Type: text/html; charset=utf-8\r\n"
                             b"Connection: close\r\n\r\n")
         for i in range(0, len(html), 1024):
@@ -230,6 +246,9 @@ async def _handle(reader, writer):
         if reboot:
             await asyncio.sleep(2)
             machine.reset()
+        if off and on_off:
+            await asyncio.sleep(1)  # laisse partir la page avant de couper le Wi-Fi
+            on_off()
     except Exception as e:
         print("web:", e)
         try:

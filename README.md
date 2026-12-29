@@ -47,6 +47,8 @@ Pour revenir à l'application d'origine, supprimer `boot.py` et `orphee.py` du r
 
 On y règle le prénom, les anniversaires, les horaires (semaine, week-end, sieste), la durée des zones grises, les routines, la veilleuse, le Wi-Fi et la ville (qui sert à la météo et au fuseau horaire).
 
+**Éteindre :** l'écran e-ink garde sa dernière image quand on coupe le courant. Avant de débrancher, appuyer sur « Éteindre » en bas de la page de réglage, attendre que l'écran soit tout blanc, puis débrancher. Le réveil redémarre au rebranchement.
+
 Les seuils des conseils météo (20 °C et 28 °C) sont dans `firmware/weather.py`. La météo et la recherche de ville utilisent [Open-Meteo](https://open-meteo.com/).
 
 ## Programmateur du firmware d'origine

@@ -261,8 +261,25 @@ def _saved():
     state["full"] = True
 
 
+def power_off():
+    """Écran blanc, veilleuse éteinte, puis attente sans fin : l'e-ink garde sa
+    dernière image hors tension, il faut l'effacer avant de débrancher.
+    Pas de veille profonde : les broches n'y sont plus pilotées et la LED se
+    rallume. L'Orphée redémarre au rebranchement."""
+    levels = led.shutdown()
+    for itf in (network.STA_IF, network.AP_IF):
+        network.WLAN(itf).active(False)
+    display.fill(gfx.WHITE)
+    display.show(full=True)
+    display.sleep()
+    print("eteint, broches LED", levels)
+    while True:
+        time.sleep(1)
+
+
 async def run():
     web.on_save = _saved
+    web.on_off = power_off
     asyncio.create_task(display_task())
     asyncio.create_task(net_task())
     await web.serve()
