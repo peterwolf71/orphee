@@ -51,11 +51,13 @@ def fetch(lat, lon):
 GEO_HOST = "geocoding-api.open-meteo.com"
 
 
+_SAFE = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_.~"
+
+
 def _quote(s):
     out = ""
-    for b in s.encode():
-        c = chr(b)
-        out += c if (b < 128 and c.isalnum()) or c in "-_.~" else "%%%02X" % b
+    for b in s.encode():  # pas de str.isalnum() dans MicroPython
+        out += chr(b) if b in _SAFE else "%%%02X" % b
     return out
 
 
