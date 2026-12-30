@@ -59,6 +59,8 @@ Les seuils des conseils météo (20 °C et 28 °C) sont dans `firmware/weather.p
 
 Ces fichiers se trouvent dans `Orphee_programmateur.zip`, joint à la release [Programmateur d'origine](https://github.com/peterwolf71/orphee/releases/tag/programmateur-origine). Télécharger l'archive, puis copier son dossier `ress/` à la racine du dépôt, en conservant les fichiers déjà présents.
 
+Source initiale : le [dossier Google Drive du développeur du programmateur](https://drive.google.com/drive/folders/1M-ijn13JYfuVbNxrSFp9TQY5qRpGZrRw), qui contient aussi un `Orphee_programmateur.zip` (mars 2024).
+
 `esptool.py` est une copie d'[esptool](https://github.com/espressif/esptool), sous licence GPL v2 ou ultérieure.
 
 ## Contact
